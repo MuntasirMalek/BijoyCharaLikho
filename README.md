@@ -1,28 +1,46 @@
-<div align="center">
+<br />
 
-# BijoyCharaLikho.app — বিজয় অ্যাপ ছাড়াই বাংলায় লিখুন!
-
-### Browser-Native Bangla (Avro Phonetic & Bijoy Bayanno/Ekushe) and English Typing Tutor, Government Exam Simulator & 2D Survival Game
-
-[![Live App](https://img.shields.io/badge/Live_App-bijoycharalikho.app-14532d?style=for-the-badge&logo=cloudflare&logoColor=white)](https://bijoycharalikho.app)
-[![Platform](https://img.shields.io/badge/OS-macOS_%7C_Windows_%7C_Linux-0f172a?style=for-the-badge)](https://bijoycharalikho.app)
-[![Backend](https://img.shields.io/badge/Edge_API-Cloudflare_Pages_Functions-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://bijoycharalikho.app)
+<p align="center">
+  <a href="https://bijoycharalikho.app/">
+    <img src="./readme-cta.svg" height="82" alt="Launch BijoyCharaLikho.app" />
+  </a>
+</p>
 
 <h2 align="center">
-  Try it live: <a href="https://bijoycharalikho.app">🔗 https://bijoycharalikho.app</a>
+  Use it live: <a href="https://bijoycharalikho.app/">🔗 BijoyCharaLikho.app</a>
 </h2>
 
-</div>
+<p align="center">
+  <b>✨ Zero Software Install • Avro Phonetic &amp; Bijoy Bayanno • 30 WPM Govt Exam Simulator • 2D Typing Game ✨</b>
+</p>
+
+<p align="center">
+  <a href="https://bijoycharalikho.app/">
+    <img src="https://img.shields.io/badge/Open_Live_App-15803D?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Open Live App" />
+  </a>
+  <img src="https://img.shields.io/badge/OS-macOS_%7C_Windows_%7C_Linux-0F172A?style=for-the-badge" alt="OS Support" />
+  <img src="https://img.shields.io/badge/Edge_API-Cloudflare_Pages_%2B_D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Edge API" />
+</p>
 
 ---
 
-## 🎬 Live Demo Video & Preview
+# BijoyCharaLikho.app — বিজয় অ্যাপ ছাড়াই বাংলায় লিখুন!
 
-> **Watch the Demo:** *(Drag and drop your `.mp4` or `.mov` screen recording right below this line in GitHub's web editor to embed the native video player, or click the banner to launch the live app)*
+### Browser-Native Bangla (Avro Phonetic &amp; Bijoy Bayanno/Ekushe) and English Typing Tutor, Government Exam Simulator &amp; 2D Survival Game
 
-<!-- PASTE YOUR GITHUB DRAG-AND-DROP VIDEO URL HERE -->
+## 📸 Live Preview &amp; Screenshots
 
-[![BijoyCharaLikho.app Hero Preview](./assets/og-banner.jpg)](https://bijoycharalikho.app)
+> **Auto-Synced Live Captures:** Screenshots in [`assets/screenshots/`](./assets/screenshots) are captured directly from **[bijoycharalikho.app](https://bijoycharalikho.app/)** and refreshed automatically via [GitHub Actions](./.github/workflows/update-screenshots.yml).
+
+[![BijoyCharaLikho.app Live Homepage](./assets/screenshots/01-home.png)](https://bijoycharalikho.app/)
+
+| Typing Practice (`/practice`) | Govt Exam Hall (`/exam`) |
+| :---: | :---: |
+| [![Typing Practice](./assets/screenshots/02-practice.png)](https://bijoycharalikho.app/practice) | [![Govt Exam Hall](./assets/screenshots/04-exam.png)](https://bijoycharalikho.app/exam) |
+
+| Bijoy Tutor &amp; Cheatsheet (`/tutor`) | Crocodile Swarm 2D Game (`/game`) |
+| :---: | :---: |
+| [![Bijoy Tutor](./assets/screenshots/03-tutor.png)](https://bijoycharalikho.app/tutor) | [![Crocodile Swarm Game](./assets/screenshots/05-game.png)](https://bijoycharalikho.app/game) |
 
 ---
 
@@ -108,7 +126,7 @@ bijoycharalikho.app/
 ├── functions/
 │   └── api/
 │       └── stats.js         # Cloudflare Pages Serverless Function for live stats & leaderboard
-├── assets/                  # Optimized Hero illustration, brand wordmark & OpenGraph banner
+├── assets/                  # Hero illustration, Doyel flight sprites & live auto-synced screenshots
 ├── tests/
 │   ├── engine.test.js       # Automated Node.js test suite (FST, round-trip & WPM scoring)
 │   └── croc-game.test.js    # Automated Node.js test suite for Crocodile Swarm game mechanics
@@ -139,7 +157,7 @@ Keep this guide handy whenever you return to the codebase for updates, adding pa
 
 ### 1. The Multi-Route Architecture & Generation
 - **Source of Truth:** `index.html` is the master application template.
-- **Standalone Route Files:** To ensure direct URL visits (e.g. `/practice`, `/exam`, `/tutor`, `/juktobarna`, `/leaderboard`, `/game`) return HTTP 200 with unique SEO titles and OpenGraph tags on Cloudflare Pages, route files are generated automatically.
+- **Standalone Route Files:** To ensure direct URL visits (e.g. `/practice`, `/exam`, `/tutor`, `/cheatsheet`, `/leaderboard`, `/game`) return HTTP 200 with unique SEO titles and OpenGraph tags on Cloudflare Pages, route files are generated automatically.
 - **Workflow:** Whenever you modify navigation, header, footer, or core layout in `index.html`, simply run:
   ```bash
   npm test
@@ -148,10 +166,10 @@ Keep this guide handy whenever you return to the codebase for updates, adding pa
   - `practice.html` $\rightarrow$ `/practice`
   - `exam.html` $\rightarrow$ `/exam`
   - `tutor.html` $\rightarrow$ `/tutor`
-  - `juktobarna.html` $\rightarrow$ `/juktobarna`
+  - `cheatsheet.html` $\rightarrow$ `/cheatsheet`
   - `leaderboard.html` $\rightarrow$ `/leaderboard`
   - `game.html` $\rightarrow$ `/game`
-  ...and then runs all 108 automated tests in `tests/*.test.js`.
+  ...and then runs all 129 automated tests in `tests/*.test.js`.
 
 ### 2. Adding or Editing Typing Passages (`js/passages.js`)
 Passages for practice and government mock tests live in `js/passages.js`. To add a new passage, append to `MudraPassages`:

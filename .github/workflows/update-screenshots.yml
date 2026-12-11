@@ -1,0 +1,52 @@
+name: Update Live Screenshots
+
+on:
+  schedule:
+    # Automatically refresh screenshots daily from https://bijoycharalikho.app
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [site-deployed]
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Bengali fonts for crisp headless rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-color-emoji
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Capture live production screenshots
+        run: node scripts/capture-screenshots.mjs
+
+      - name: Remove temporary Playwright artifacts
+        run: rm -rf node_modules package.json package-lock.json
+
+      - name: Commit and push updated screenshots if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/screenshots)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/screenshots
+            git commit -m "chore: refresh live screenshots from bijoycharalikho.app [skip ci]"
+            git push
+          else
+            echo "Screenshots are already up to date."
+          fi

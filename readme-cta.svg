@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="82" viewBox="0 0 520 82" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="520" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071510"/>
+      <stop offset="50%" stop-color="#0C241B"/>
+      <stop offset="100%" stop-color="#071510"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="520" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="52%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="20" y1="18" x2="66" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(58 41) scale(130 48)">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(468 41) scale(115 48)">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Main Card -->
+  <rect x="1.5" y="1.5" width="517" height="79" rx="18" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2"/>
+  <rect x="2" y="2" width="516" height="78" rx="17" fill="url(#glowLeft)"/>
+  <rect x="2" y="2" width="516" height="78" rx="17" fill="url(#glowRight)"/>
+
+  <!-- Keycap / Bangla 'ব' Launch Icon Tile -->
+  <rect x="20" y="18" width="46" height="46" rx="12" fill="url(#iconGrad)"/>
+  <rect x="26.5" y="24.5" width="33" height="31" rx="7" fill="#071A12" fill-opacity="0.35" stroke="#ECFDF5" stroke-width="1.8"/>
+  <text x="43" y="47" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Bengali', 'Hind Siliguri', 'Bangla MN', sans-serif" font-size="22" font-weight="800">ব</text>
+
+  <!-- Headline & Sublabel -->
+  <text x="82" y="38" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1.4">
+    LAUNCH BIJOYCHARALIKHO.APP
+  </text>
+  <text x="82" y="57" fill="#A7F3D0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.2">
+    Open Live in Browser • No Bijoy Install Required
+  </text>
+
+  <!-- Right Sparkle & Chevron Accent -->
+  <path d="M476 28L478 33.8L483.8 35.8L478 37.8L476 43.6L474 37.8L468.2 35.8L474 33.8L476 28Z" fill="#34D399"/>
+  <path d="M489 44L495 50L489 56" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
